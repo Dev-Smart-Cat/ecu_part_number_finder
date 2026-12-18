@@ -44,7 +44,7 @@ def get_brands_list_from_dict(brands_makes_dict):
         list: List containing all brand names.
 
     """
-    
+
     brands_list = []
 
     for brands, makes in brands_makes_dict.items():
