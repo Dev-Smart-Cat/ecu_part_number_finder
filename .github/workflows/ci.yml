@@ -1,0 +1,58 @@
+name: CI Pipeline
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+
+jobs:
+    build:
+        runs-on: ubuntu-latest      # The OS Github VM will create
+
+        # Run the entire job once per Python version
+        strategy:
+          matrix:
+            python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+        # Service Containers
+        services:
+          postgres:
+            image: postgres:17
+            env:
+              POSTGRES_USER: ${{ secrets.USER_NAME }}
+              POSTGRES_PASSWORD: ${{ secrets.PASSWORD }}
+              POSTGRES_DB: ${{ secrets.DB_NAME }}
+            ports:
+              - 5432:5432
+
+            options: >-
+              --health-cmd pg_isready
+              --health-interval 10s
+              --health-timeout 5s
+              --health-retries 5
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python-version }}
+                cache: "pip"
+
+            - name: Install dependencies
+              run: pip install -r requirements.txt
+
+            - name: Install framework tests
+              run: pip install -r requirements_dev.txt
+
+            - name: Check Python syntax
+              run: |
+               python -m py_compile app.py
+               python -m py_compile utils.py
+               python -m pages/Part_Number_Finder.py
+               echo "All files passed syntax check"
