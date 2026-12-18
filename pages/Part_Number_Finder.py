@@ -26,3 +26,4 @@ if st.button("Research", type='primary'):
         st.write(part_number_finder(conn, make_selected, part_number))
     except Exception as e:
         st.write(e)
+ 
