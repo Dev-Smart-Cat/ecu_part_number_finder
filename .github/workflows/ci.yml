@@ -45,7 +45,7 @@ jobs:
                 cache: "pip"
 
             - name: Install dependencies
-              run: pip install -r requirements.txt
+              run: pip install -r requirements.txt 
 
             - name: Install framework tests
               run: pip install -r requirements_dev.txt
@@ -56,3 +56,6 @@ jobs:
                python -m py_compile utils.py
                python -m py_compile pages/Part_Number_Finder.py
                echo "All files passed syntax check"
+
+            - name: Lint with flake8 
+              run: flake8 . --max-line-length=120 --exclude=git
