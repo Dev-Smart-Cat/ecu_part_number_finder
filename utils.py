@@ -3,8 +3,8 @@ import os
 import traceback
 
 
-# This dictionary was created to map the brands under the make 
-# that name the table on the database. 
+# This dictionary was created to map the brands under the make
+# that name the table on the database.
 brands_under_makes_dict = {
     "Jeep": "Chrysler",
     "Dodge": "Chrysler",
@@ -12,7 +12,7 @@ brands_under_makes_dict = {
     "Plymouth": "Chrysler",
     "Chrysler": "Chrysler",
     "Chevrolet": "GM",
-    "Buick": "GM", 
+    "Buick": "GM",
     "Cadillac": "GM",
     "Geo": "GM",
     "GMC": "GM",
@@ -32,16 +32,17 @@ brands_under_makes_dict = {
     "Isuzu": "Isuzu"
 }
 
+
 def get_brands_list_from_dict(brands_makes_dict):
 
     """
     Returns a list with all brands from the dictionary brands_under_makes_dict with brands: makes.
 
     Args: brands_makes_dict (dict): Dictionary to map makes and which brands are under them.
-    
+
     Returns:
         list: List containing all brand names.
-    
+
     """
     
     brands_list = []
@@ -82,19 +83,18 @@ def part_number_finder(conn, make, number):
     Args: conn (Postgres connection object).
 
     Returns:
-        hardware part number: Return a string alone representing the hardware part number. 
+        hardware part number: Return a string alone representing the hardware part number.
 
     """
 
     # Create table name from a make name given
     make_name = f"part_numbers_{make.lower()}"
-    
+
     # query the columns of the tables
     cur = conn.cursor()
     cur.execute(f"SELECT * FROM {make_name}")
     columns = cur.description
 
-    
     # Append the column names in a list
     col_list = []
 
@@ -111,7 +111,7 @@ def part_number_finder(conn, make, number):
         )
         # Fetch the hardware
         row = cur.fetchall()
-        # Condition to stop the loop when data is present 
+        # Condition to stop the loop when data is present
         if row:
             break
 
