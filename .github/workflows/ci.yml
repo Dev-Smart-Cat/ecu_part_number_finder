@@ -54,5 +54,5 @@ jobs:
               run: |
                python -m py_compile app.py
                python -m py_compile utils.py
-               python -m pages/Part_Number_Finder.py
+               python -m py_compile pages/Part_Number_Finder.py
                echo "All files passed syntax check"
