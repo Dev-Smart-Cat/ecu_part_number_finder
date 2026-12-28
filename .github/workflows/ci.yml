@@ -59,3 +59,6 @@ jobs:
 
             - name: Lint with flake8 
               run: flake8 . --max-line-length=120 --exclude=git
+
+            - name: Run pytest
+              run: pytest test_utils.py -v
