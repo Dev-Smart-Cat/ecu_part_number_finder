@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from utils import db_connection, part_number_finder, get_brands_list_from_dict, brands_under_makes_dict
 
 
-# Read variables from a .env file and set them in os.environ.
+# Read variables from .env file and set them in os.environ.
 # parent.parent to read the .env
 load_dotenv(Path(__file__).parent.parent / ".env", override=True)
 
